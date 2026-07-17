@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVE 09 — Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="preloader" class="preloader">
+        <div class="preloader-logo">ARCHIVE 09</div>
+    </div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="profile.html" id="profile-btn" class="header-icon-btn profile-button-icon" aria-label="Account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#999999" stroke-width="1.5" class="header-icon-svg">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+            </div>
+            <a href="index.html" class="logo smooth-scroll">ARCHIVE 09</a>
+            <div class="header-right">
+                <button id="cart-btn" class="cart-button-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#999999" stroke-width="1.5" class="cart-svg">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg>
+                    <span id="cart-badge" class="cart-badge hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-page">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div>
+                    <h1 class="profile-greeting" id="profile-greeting">HELLO</h1>
+                    <p class="profile-email" id="profile-email-display"></p>
+                </div>
+                <button id="logout-btn" class="logout-btn">SIGN OUT</button>
+            </div>
+
+            <div class="profile-sections">
+                <section class="profile-section">
+                    <h2 class="profile-section-title">PERSONAL DETAILS</h2>
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 1;">
+                                <label>FIRST NAME</label>
+                                <input type="text" id="profile-firstname" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>LAST NAME</label>
+                                <input type="text" id="profile-lastname" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>EMAIL</label>
+                            <input type="email" id="profile-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>PHONE</label>
+                            <input type="tel" id="profile-phone" placeholder="+1 000 000 0000">
+                        </div>
+                        <p id="profile-success" class="profile-success">CHANGES SAVED.</p>
+                        <button type="submit" class="profile-save-btn">SAVE CHANGES</button>
+                    </form>
+                </section>
+
+                <section class="profile-section">
+                    <h2 class="profile-section-title">MY ORDERS</h2>
+                    <div id="orders-list">
+                        <p class="profile-placeholder">Your orders will appear here once you complete a purchase.</p>
+                    </div>
+                </section>
+
+                <section class="profile-section">
+                    <h2 class="profile-section-title">ORDER TRACKING</h2>
+                    <p class="profile-placeholder">Track the status of your active orders. This section will be connected to the server in a future update.</p>
+                </section>
+
+                <section class="profile-section">
+                    <h2 class="profile-section-title">ORDER HISTORY</h2>
+                    <div id="order-history-list">
+                        <p class="profile-placeholder">Your complete order history will be displayed here.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <p>&copy; 2026 ARCHIVE 09. ALL RIGHTS RESERVED.</p>
+            </div>
+            <div class="footer-col links">
+                <a href="#">INSTAGRAM</a>
+                <a href="#">TELEGRAM</a>
+                <a href="#">CONTACT</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <aside id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h2>BAG</h2>
+            <button id="close-cart-btn" class="close-btn">CLOSE</button>
+        </div>
+        <div id="cart-items-container" class="cart-items-list"></div>
+        <div class="cart-sidebar-footer">
+            <div class="cart-total">
+                <span>TOTAL</span>
+                <span id="cart-total-price">$0.00 USD</span>
+            </div>
+            <button id="checkout-btn" class="checkout-button" disabled>CHECKOUT</button>
+        </div>
+    </aside>
+
+    <div id="checkout-modal" class="checkout-modal">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="close-btn-modal">&times;</button>
+            <h2>CHECKOUT</h2>
+            <form id="payment-form" class="payment-form">
+                <div class="form-group">
+                    <label>CARD NUMBER</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" required maxlength="19">
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>EXPIRY DATE</label>
+                        <input type="text" placeholder="MM/YY" required maxlength="5">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>CVV</label>
+                        <input type="password" placeholder="123" required maxlength="4">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>CARDHOLDER NAME</label>
+                    <input type="text" placeholder="NAME SURNAME" required>
+                </div>
+                <button type="submit" id="submit-payment-btn" class="pay-button">PAY NOW</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
